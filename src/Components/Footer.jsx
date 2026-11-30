@@ -182,7 +182,7 @@ const Footer = () => {
                   <p className="font-semibold text-white">
                     Call Us
                   </p>
-                  <p>Add your business phone number</p>
+                  <p> +91 9948817967</p>
                 </div>
               </div>
 
@@ -192,7 +192,7 @@ const Footer = () => {
                   <p className="font-semibold text-white">
                     Email Us
                   </p>
-                  <p>Add your business email</p>
+                  <p>trinitypestcontrolservices@gmail.com</p>
                 </div>
               </div>
 
@@ -202,7 +202,8 @@ const Footer = () => {
                   <p className="font-semibold text-white">
                     Our Location
                   </p>
-                  <p>Add your business address</p>
+                  <p> 
+                   14-1-96, MGM Rd, Mattewada, Venu Rao Colony, Sherpura, Warangal, Telangana 506002  </p>
                 </div>
               </div>
 
