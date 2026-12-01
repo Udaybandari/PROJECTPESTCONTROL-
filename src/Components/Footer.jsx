@@ -104,15 +104,17 @@ const Footer = () => {
                 <FaInstagram />
               </a>
 
-              <a
-                href="#"
-                aria-label="WhatsApp"
-                className="w-10 h-10 rounded-full bg-white/10
-                           flex items-center justify-center
-                           hover:bg-green-600 transition"
-              >
-                <FaWhatsapp />
-              </a>
+            <a
+  href="https://wa.me/919948817967"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with us on WhatsApp"
+  className="w-10 h-10 rounded-full bg-white/10
+             flex items-center justify-center
+             hover:bg-green-600 transition"
+>
+  <FaWhatsapp />
+</a>
             </div>
           </div>
 
@@ -203,7 +205,7 @@ const Footer = () => {
                     Our Location
                   </p>
                   <p> 
-                   14-1-96, MGM Rd, Mattewada, Venu Rao Colony, Sherpura, Warangal, Telangana 506002  </p>
+                   Regd Office:14-1-96, MGM Rd, Mattewada, Venu Rao Colony, Sherpura, Warangal, Telangana 506002  </p>
                 </div>
               </div>
 

@@ -7,7 +7,7 @@ import {
   FaMapMarkerAlt,
   FaClock,
   FaArrowRight,
-  FaShieldAlt
+  FaShieldAlt,
 } from "react-icons/fa";
 
 const Contact = () => {
@@ -16,13 +16,13 @@ const Contact = () => {
     phone: "",
     email: "",
     service: "",
-    message: ""
+    message: "",
   });
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -38,7 +38,7 @@ const Contact = () => {
       phone: "",
       email: "",
       service: "",
-      message: ""
+      message: "",
     });
   };
 
@@ -47,271 +47,315 @@ const Contact = () => {
       icon: <FaPhoneAlt />,
       title: "Call Us",
       detail: "9948817967",
-      link: null
     },
     {
       icon: <FaEnvelope />,
       title: "Email Us",
       detail: "trinitypestcontrolservices@gmail.com",
-      link: null
     },
     {
       icon: <FaMapMarkerAlt />,
       title: "Our Location",
-      detail: "14-1-96, MGM Rd, Mattewada, Venu Rao Colony, Sherpura, Warangal, Telangana 506002",
-      link: null
+      detail:
+        "14-1-96, MGM Rd, Mattewada, Venu Rao Colony, Sherpura, Warangal, Telangana 506002",
     },
     {
       icon: <FaClock />,
       title: "Working Hours",
-      detail: "9AM to  5PM",
-      link: null
-    }
+      detail: "9AM to 5PM",
+    },
   ];
 
   return (
-    <div className="bg-white">
+    <div className="bg-white border-2 ">
 
-      {/* Contact Hero */}
-      <section className="relative bg-green-950 py-24 px-6 overflow-hidden">
+      {/* Contact Form - Top Section */}
+      <section className="relative bg-[#f7faf7] py-11 md:py-2 px-5 md:px-8 overflow-hidden">
 
-        <div className="absolute -right-20 -top-20 w-80 h-80 border border-green-800 rounded-full" />
-        <div className="absolute -left-20 -bottom-32 w-96 h-96 border border-green-800 rounded-full" />
+        {/* Background Decorations */}
+        <div className="absolute -top-32 -right-20 w-96 h-96 bg-green-100 rounded-full blur-3xl opacity-60" />
+        <div className="absolute -bottom-32 -left-20 w-96 h-96 bg-green-100 rounded-full blur-3xl opacity-50" />
 
-        <div className="max-w-7xl mx-auto relative z-10 text-center">
+        <div className="max-w-7xl mx-auto relative z-10">
 
-          <span className="text-green-400 uppercase tracking-widest font-bold text-sm">
-            Get In Touch
-          </span>
-
-       <h1 className="text-4xl md:text-6xl font-extrabold text-white mt-5">
-  Contact <span className="text-green-400">Trinity</span>
-</h1>
-
-<a
-  href="tel:9948817967"
-  className="inline-block mt-4 text-xl md:text-2xl font-bold text-green-400
-  underline underline-offset-4 decoration-green-400
-  transition-all duration-300 ease-in-out
-  hover:text-white hover:scale-110 hover:decoration-white
-  hover:drop-shadow-[0_0_12px_rgba(74,222,128,0.9)]"
->
-  Call Us: 9948817967
-</a>
-          <p className="text-green-100/80 max-w-2xl mx-auto mt-6 leading-8">
-            Have a pest problem? Let us know how we can help.
-            Contact our team to discuss your pest management requirements.
-          </p>
-
-          <div className="flex justify-center items-center gap-2 text-sm text-green-200 mt-8">
-            <Link to="/" className="hover:text-white">Home</Link>
-            <span>/</span>
-            <span className="text-white">Contact Us</span>
+          {/* Breadcrumb */}
+          <div className="text-sm text-gray-500 mb-8">
+            <Link to="/" className="hover:text-green-700">
+              Home
+            </Link>
+            <span className="mx-2">/</span>
+            <span className="text-green-800 font-semibold">
+              Contact Us
+            </span>
           </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+            {/* Left Content */}
+            <div>
+
+              <span className="inline-block text-green-800 uppercase tracking-widest font-bold text-sm bg-green-100 px-4 py-2 rounded-full">
+                Get In Touch
+              </span>
+
+              <h1 className="text-4xl md:text-5xl xl:text-6xl font-extrabold text-gray-900 mt-6 leading-tight">
+                Let's Protect Your
+                <span className="text-green-700"> Space Together.</span>
+              </h1>
+
+              <p className="text-gray-600 text-base md:text-lg leading-8 mt-6 max-w-xl">
+                Facing pest problems at your home or workplace?
+                Get in touch with Trinity Pest Control. Share your
+                requirements and let our team help you find a
+                suitable pest management solution.
+              </p>
+
+              {/* Phone Highlight */}
+              <div className="mt-9 bg-green-950 text-white rounded-2xl p-6 max-w-md shadow-xl">
+
+                <div className="flex items-center gap-4">
+
+                  <div className="w-14 h-14 rounded-xl bg-green-800 flex items-center justify-center text-2xl text-green-300">
+                    <FaPhoneAlt />
+                  </div>
+
+                  <div>
+                    <p className="text-green-300 text-sm font-medium">
+                      Need Immediate Assistance?
+                    </p>
+
+                    <a
+                      href="tel:9948817967"
+                      className="text-xl md:text-2xl font-bold hover:text-green-300 transition-colors"
+                    >
+                      9948817967
+                    </a>
+                  </div>
+
+                </div>
+              </div>
+
+              {/* Additional Points */}
+              <div className="mt-9 space-y-5">
+
+                <div className="flex items-center gap-4">
+                  <div className="w-11 h-11 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-xl">
+                    <FaShieldAlt />
+                  </div>
+
+                  <div>
+                    <h4 className="font-bold text-gray-900">
+                      Professional Enquiry Support
+                    </h4>
+                    <p className="text-sm text-gray-500 mt-1">
+                      Tell us about your pest control requirements.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <div className="w-11 h-11 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-xl">
+                    <FaArrowRight />
+                  </div>
+
+                  <div>
+                    <h4 className="font-bold text-gray-900">
+                      Easy Communication
+                    </h4>
+                    <p className="text-sm text-gray-500 mt-1">
+                      Send your enquiry through our contact form.
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            {/* Contact Form */}
+            <div className="bg-white border border-green-100 shadow-2xl rounded-3xl p-6 md:p-10">
+
+              <div className="mb-8">
+
+                <span className="text-green-700 font-bold uppercase tracking-widest text-xs">
+                  Contact Our Team
+                </span>
+
+                <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 mt-3">
+                  Send an Enquiry
+                </h2>
+
+                <p className="text-gray-500 text-sm mt-2">
+                  Fill in your details and tell us how we can help.
+                </p>
+
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-5">
+
+                {/* Full Name */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Full Name *
+                  </label>
+
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Enter your full name"
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100 transition-all"
+                  />
+                </div>
+
+                {/* Phone and Email */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Phone Number *
+                    </label>
+
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="Enter phone number"
+                      required
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100 transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Email Address
+                    </label>
+
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Enter email"
+                      className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100 transition-all"
+                    />
+                  </div>
+
+                </div>
+
+                {/* Service */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Service Required *
+                  </label>
+
+                  <select
+                    name="service"
+                    value={formData.service}
+                    onChange={handleChange}
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100 transition-all"
+                  >
+                    <option value="">Select a service</option>
+                    <option value="Termite Control">Termite Control</option>
+                    <option value="Mosquito Control">Mosquito Control</option>
+                    <option value="Cockroach Control">Cockroach Control</option>
+                    <option value="Residential Pest Control">
+                      Residential Pest Control
+                    </option>
+                    <option value="Commercial Pest Control">
+                      Commercial Pest Control
+                    </option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                {/* Message */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Describe Your Problem *
+                  </label>
+
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    rows="4"
+                    placeholder="Tell us about your pest problem..."
+                    required
+                    className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none resize-none focus:border-green-700 focus:ring-2 focus:ring-green-100 transition-all"
+                  />
+                </div>
+
+                {/* Submit */}
+                <button
+                  type="submit"
+                  className="w-full flex items-center justify-center gap-3 bg-green-900 hover:bg-green-800 text-white font-bold py-4 rounded-xl transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+                >
+                  Submit Enquiry
+                  <FaArrowRight />
+                </button>
+
+                <p className="text-xs text-center text-gray-400">
+                  Thank you for choosing Trinity Pest Control.
+                </p>
+
+              </form>
+
+            </div>
+
+          </div>
         </div>
       </section>
 
       {/* Contact Details */}
-      <section className="py-16 px-6 bg-[#f7faf7]">
+      <section className="py-16 px-5 md:px-8 bg-white">
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="max-w-7xl mx-auto">
 
-          {contactDetails.map((item, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100 hover:shadow-lg transition-all"
-            >
-
-              <div className="w-14 h-14 rounded-xl bg-green-100 text-green-800 flex items-center justify-center text-2xl">
-                {item.icon}
-              </div>
-
-              <h3 className="text-lg font-bold text-gray-900 mt-5">
-                {item.title}
-              </h3>
-
-              <p className="text-gray-500 text-sm mt-2 break-words">
-                {item.detail}
-              </p>
-
-            </div>
-          ))}
-
-        </div>
-      </section>
-
-      {/* Contact Form Section */}
-      <section className="py-20 px-6">
-
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
-
-          {/* Left Content */}
-          <div className="pt-5">
+          <div className="text-center mb-12">
 
             <span className="text-green-700 uppercase tracking-widest font-bold text-sm">
-              Let's Talk
+              Reach Us
             </span>
 
-            <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 mt-4 leading-tight">
-              Tell Us About Your
-              <span className="text-green-700"> Pest Problem</span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mt-3">
+              We're Here to Help
             </h2>
 
-            <p className="text-gray-600 leading-8 mt-6">
-              Every property has different pest control requirements.
-              Share your details and tell us about the issue you are facing.
-              Our team can review your enquiry and discuss suitable next steps.
+            <p className="text-gray-500 mt-4 max-w-xl mx-auto">
+              Have questions? Contact Trinity Pest Control through
+              any of the following channels.
             </p>
 
-            <div className="mt-10 space-y-6">
-
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-xl">
-                  <FaShieldAlt />
-                </div>
-
-                <div>
-                  <h4 className="font-bold text-gray-900">
-                    Professional Enquiry Support
-                  </h4>
-                  <p className="text-sm text-gray-500 mt-1">
-                    Tell us what kind of pest assistance you need.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-xl">
-                  <FaArrowRight />
-                </div>
-
-                <div>
-                  <h4 className="font-bold text-gray-900">
-                    Clear Communication
-                  </h4>
-                  <p className="text-sm text-gray-500 mt-1">
-                    Share your requirements directly through our form.
-                  </p>
-                </div>
-              </div>
-
-            </div>
           </div>
 
-          {/* Form */}
-          <div className="bg-white border border-gray-200 shadow-xl rounded-3xl p-6 md:p-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-            <h3 className="text-2xl font-bold text-gray-900">
-              Send an Enquiry
-            </h3>
-
-            <p className="text-gray-500 text-sm mt-2 mb-8">
-              Fill in the details below.
-            </p>
-
-            <form onSubmit={handleSubmit} className="space-y-5">
-
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Full Name *
-                </label>
-
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Enter your full name"
-                  required
-                  className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Phone Number *
-                  </label>
-
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    placeholder="Enter phone number"
-                    required
-                    className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-green-700"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Email Address
-                  </label>
-
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Enter email"
-                    className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-green-700"
-                  />
-                </div>
-
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Service Required *
-                </label>
-
-                <select
-                  name="service"
-                  value={formData.service}
-                  onChange={handleChange}
-                  required
-                  className="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white outline-none focus:border-green-700"
-                >
-                  <option value="">Select a service</option>
-                  <option value="Termite Control">Termite Control</option>
-                  <option value="Mosquito Control">Mosquito Control</option>
-                  <option value="Cockroach Control">Cockroach Control</option>
-                  <option value="Residential Pest Control">Residential Pest Control</option>
-                  <option value="Commercial Pest Control">Commercial Pest Control</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Describe Your Problem *
-                </label>
-
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  rows="4"
-                  placeholder="Tell us about your pest problem..."
-                  required
-                  className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none resize-none focus:border-green-700"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full flex items-center justify-center gap-3 bg-green-900 hover:bg-green-800 text-white font-bold py-4 rounded-xl transition-all duration-300"
+            {contactDetails.map((item, index) => (
+              <div
+                key={index}
+                className="bg-[#f7faf7] rounded-2xl p-7 border border-gray-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
               >
-                Submit Enquiry
-                <FaArrowRight />
-              </button>
 
-            </form>
+                <div className="w-14 h-14 rounded-xl bg-green-100 text-green-800 flex items-center justify-center text-2xl">
+                  {item.icon}
+                </div>
+
+                <h3 className="text-lg font-bold text-gray-900 mt-5">
+                  {item.title}
+                </h3>
+
+                <p className="text-gray-500 text-sm mt-2 break-words">
+                  {item.detail}
+                </p>
+
+              </div>
+            ))}
+
           </div>
-
         </div>
       </section>
 

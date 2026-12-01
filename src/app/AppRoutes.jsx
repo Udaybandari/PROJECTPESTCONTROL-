@@ -11,6 +11,7 @@ import Gallery from "../pages/Gallery";
 import Contact from "../pages/Contact";
 import Footer from "../Components/Footer";
 import ScrollTop from "../Components/ScrollTop"
+import AllServices from "../pages/AllServices";
 const MainLayout = () => {
   return (
     <>
@@ -25,10 +26,12 @@ const AppRoutes = () => {
     <>
    <ScrollTop/>
  <Routes>
+ 
       <Route element={<MainLayout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
         <Route path="services" element={<Services />} />
+        <Route path="/allservices" element={ <AllServices/>} />
         {/* <Route path="services/:id" element={<ServiceDetails />} /> */}
         <Route path="process" element={<Process />} />
         <Route path="gallery" element={<Gallery />} />

@@ -1,32 +1,60 @@
 
 import { Link } from "react-router-dom";
-import { FaArrowRight } from "react-icons/fa";
+import { FaArrowRight, FaPlay } from "react-icons/fa";
 
 import gallery1 from "../assets/gallery-1.jpg";
 import gallery3 from "../assets/gallery-2.jpg";
 import gallery2 from "../assets/gallery-3.jpg";
-import gallery4 from "../assets/gallery-4.jpg"
-
+import gallery4 from "../assets/gallery-4.jpg";
+import gallery5 from "../assets/gallery-5.jpg";
 const galleryImages = [
   {
+    type: "image",
     image: gallery1,
     title: "Termite Treatment",
-    category: "Pest Treatment"
+    category: "Pest Treatment",
   },
   {
+    type: "image",
     image: gallery2,
     title: "Residential Protection",
-    category: "Home Services"
+    category: "Home Services",
   },
   {
+    type: "image",
     image: gallery3,
     title: "Professional Inspection",
-    category: "Inspection"
+    category: "Inspection",
   },
   {
+    type: "image",
     image: gallery4,
     title: "Commercial Treatment",
-    category: "Business Services"
+    category: "Business Services",
+  },
+   {
+    type: "image",
+    image: gallery5,
+    title: "Pest Treatement in Companies",
+    category: "Business Services",
+  },
+  {
+    type: "video",
+    video: "/videos/video1.mp4",
+    title: "Pest Control Treatment",
+    category: "Treatment Video",
+  },
+  {
+    type: "video",
+    video: "/videos/video2.mp4",
+    title: "Professional Pest Management",
+    category: "Our Work",
+  },
+  {
+    type: "video",
+    video: "/videos/video3.mp4",
+    title: "Pest Treatment Process",
+    category: "Treatment Video",
   },
 ];
 
@@ -49,8 +77,8 @@ const Gallery = () => {
             </h2>
 
             <p className="text-gray-600 mt-4 max-w-xl leading-7">
-              Take a look at our pest management activities
-              and treatment procedures.
+              Take a look at our pest management activities,
+              treatment procedures, and professional services.
             </p>
           </div>
 
@@ -69,18 +97,49 @@ const Gallery = () => {
           {galleryImages.map((item, index) => (
             <div
               key={index}
-              className="group relative h-80 overflow-hidden rounded-2xl"
+              className="group relative h-80 overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300"
             >
 
-              <img
-                src={item.image}
-                alt={item.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-              />
+              {/* Image */}
+              {item.type === "image" && (
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+              )}
 
-              <div className="absolute inset-0 bg-gradient-to-t from-green-950/90 via-transparent to-transparent opacity-90" />
+              {/* Video */}
+              {item.type === "video" && (
+                <video
+                  src={item.video}
+                  controls
+                  preload="metadata"
+                  playsInline
+                  className="w-full h-full object-cover"
+                />
+              )}
 
-              <div className="absolute bottom-0 left-0 p-6 text-white">
+              {/* Overlay for images */}
+              {item.type === "image" && (
+                <div className="absolute inset-0 bg-gradient-to-t from-green-950/90 via-transparent to-transparent opacity-90 pointer-events-none" />
+              )}
+
+              {/* Video label */}
+              {item.type === "video" && (
+                <div className="absolute top-4 right-4 bg-green-700 text-white text-xs font-bold px-3 py-2 rounded-full flex items-center gap-2 pointer-events-none">
+                  <FaPlay />
+                  VIDEO
+                </div>
+              )}
+
+              {/* Content */}
+              <div className={`absolute bottom-0 left-0 p-6 text-white ${
+                item.type === "video"
+                  ? "pointer-events-none"
+                  : ""
+              }`}>
                 <span className="text-green-300 text-xs font-bold uppercase tracking-widest">
                   {item.category}
                 </span>
