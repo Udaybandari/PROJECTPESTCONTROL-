@@ -1,6 +1,8 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import emailjs from "@emailjs/browser";
+
 import {
   FaPhoneAlt,
   FaEnvelope,
@@ -19,6 +21,10 @@ const Contact = () => {
     message: "",
   });
 
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
+
+  // Handle Input Changes
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -26,22 +32,50 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  // Send Form Data Through EmailJS
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log("Enquiry Details:", formData);
+    setLoading(true);
+    setStatus("");
 
-    alert("Thank you! Your enquiry has been submitted.");
+    const templateParams = {
+      customer_name: formData.name,
+      customer_email: formData.email,
+      customer_phone: formData.phone,
+      service_type: formData.service,
+      message: formData.message,
+    };
 
-    setFormData({
-      name: "",
-      phone: "",
-      email: "",
-      service: "",
-      message: "",
-    });
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        templateParams,
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
+
+      setStatus("Your enquiry has been sent successfully!");
+
+      setFormData({
+        name: "",
+        phone: "",
+        email: "",
+        service: "",
+        message: "",
+      });
+
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      setStatus("Unable to send enquiry. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
+  // Contact Details
   const contactDetails = [
     {
       icon: <FaPhoneAlt />,
@@ -67,13 +101,14 @@ const Contact = () => {
   ];
 
   return (
-    <div className="bg-white border-2 ">
+    <div className="bg-white border-2">
 
       {/* Contact Form - Top Section */}
       <section className="relative bg-[#f7faf7] py-11 md:py-2 px-5 md:px-8 overflow-hidden">
 
         {/* Background Decorations */}
         <div className="absolute -top-32 -right-20 w-96 h-96 bg-green-100 rounded-full blur-3xl opacity-60" />
+
         <div className="absolute -bottom-32 -left-20 w-96 h-96 bg-green-100 rounded-full blur-3xl opacity-50" />
 
         <div className="max-w-7xl mx-auto relative z-10">
@@ -83,7 +118,9 @@ const Contact = () => {
             <Link to="/" className="hover:text-green-700">
               Home
             </Link>
+
             <span className="mx-2">/</span>
+
             <span className="text-green-800 font-semibold">
               Contact Us
             </span>
@@ -100,7 +137,9 @@ const Contact = () => {
 
               <h1 className="text-4xl md:text-5xl xl:text-6xl font-extrabold text-gray-900 mt-6 leading-tight">
                 Let's Protect Your
-                <span className="text-green-700"> Space Together.</span>
+                <span className="text-green-700">
+                  {" "}Space Together.
+                </span>
               </h1>
 
               <p className="text-gray-600 text-base md:text-lg leading-8 mt-6 max-w-xl">
@@ -139,6 +178,7 @@ const Contact = () => {
               <div className="mt-9 space-y-5">
 
                 <div className="flex items-center gap-4">
+
                   <div className="w-11 h-11 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-xl">
                     <FaShieldAlt />
                   </div>
@@ -147,13 +187,16 @@ const Contact = () => {
                     <h4 className="font-bold text-gray-900">
                       Professional Enquiry Support
                     </h4>
+
                     <p className="text-sm text-gray-500 mt-1">
                       Tell us about your pest control requirements.
                     </p>
                   </div>
+
                 </div>
 
                 <div className="flex items-center gap-4">
+
                   <div className="w-11 h-11 rounded-full bg-green-100 text-green-800 flex items-center justify-center text-xl">
                     <FaArrowRight />
                   </div>
@@ -162,10 +205,12 @@ const Contact = () => {
                     <h4 className="font-bold text-gray-900">
                       Easy Communication
                     </h4>
+
                     <p className="text-sm text-gray-500 mt-1">
                       Send your enquiry through our contact form.
                     </p>
                   </div>
+
                 </div>
 
               </div>
@@ -259,16 +304,31 @@ const Contact = () => {
                     className="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white outline-none focus:border-green-700 focus:ring-2 focus:ring-green-100 transition-all"
                   >
                     <option value="">Select a service</option>
-                    <option value="Termite Control">Termite Control</option>
-                    <option value="Mosquito Control">Mosquito Control</option>
-                    <option value="Cockroach Control">Cockroach Control</option>
+
+                    <option value="Termite Control">
+                      Termite Control
+                    </option>
+
+                    <option value="Mosquito Control">
+                      Mosquito Control
+                    </option>
+
+                    <option value="Cockroach Control">
+                      Cockroach Control
+                    </option>
+
                     <option value="Residential Pest Control">
                       Residential Pest Control
                     </option>
+
                     <option value="Commercial Pest Control">
                       Commercial Pest Control
                     </option>
-                    <option value="Other">Other</option>
+
+                    <option value="Other">
+                      Other
+                    </option>
+
                   </select>
                 </div>
 
@@ -289,14 +349,31 @@ const Contact = () => {
                   />
                 </div>
 
-                {/* Submit */}
+                {/* Submit Button */}
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-3 bg-green-900 hover:bg-green-800 text-white font-bold py-4 rounded-xl transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+                  disabled={loading}
+                  className="w-full flex items-center justify-center gap-3 bg-green-900 hover:bg-green-800 text-white font-bold py-4 rounded-xl transition-all duration-300 hover:shadow-lg hover:-translate-y-1 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  Submit Enquiry
-                  <FaArrowRight />
+                  {loading ? "Sending..." : "Submit Enquiry"}
+
+                  {!loading && <FaArrowRight />}
                 </button>
+
+                {/* Success / Error Message */}
+                {status && (
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className={`text-sm text-center font-medium ${
+                      status.includes("successfully")
+                        ? "text-green-700"
+                        : "text-red-600"
+                    }`}
+                  >
+                    {status}
+                  </p>
+                )}
 
                 <p className="text-xs text-center text-gray-400">
                   Thank you for choosing Trinity Pest Control.
