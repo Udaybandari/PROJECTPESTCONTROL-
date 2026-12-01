@@ -320,7 +320,7 @@ const Hero = () => {
 
           {/* Highlighted Mobile Number */}
           <motion.a
-            href="tel:+919876543210"
+            href="tel:+919948817967"
             variants={phoneAnimation}
             initial="hidden"
             animate="visible"
