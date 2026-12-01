@@ -8,7 +8,7 @@ import {
   FaCheckCircle,
   FaCalendarCheck,
   FaUserShield,
-  FaCertificate,
+  FaCheck
 } from "react-icons/fa";
 
 import { motion } from "framer-motion";
@@ -270,7 +270,9 @@ const Hero = () => {
                 variants={glowAnimation}
                 animate="animate"
               >
-                <FaCertificate className="text-green-400 text-3xl" />
+               <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+  <FaCheck className="text-white text-lg" />
+</div>
               </motion.div>
 
               <div>

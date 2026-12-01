@@ -92,7 +92,7 @@ const WhyChooseUs = () => {
 
           <h2 className="text-3xl md:text-5xl font-extrabold text-white mt-4 leading-tight">
             Why Choose
-            <span className="text-green-400"> Trinity Pest Control?</span>
+            <span className="text-green-400"> us?</span>
           </h2>
 
           <p className="text-green-100/80 mt-5 leading-8">

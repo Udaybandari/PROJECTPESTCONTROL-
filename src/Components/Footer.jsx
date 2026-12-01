@@ -69,13 +69,20 @@ const Footer = () => {
 
           {/* Company Details */}
           <div>
-            <Link to="/" className="inline-block bg-white rounded-xl p-2 mb-5">
-              <img
-                src={logo}
-                alt="Trinity Pest Control"
-                className="w-52 h-14 object-contain"
-              />
-            </Link>
+           <Link to="/" className="inline-flex items-center gap-3 mb-5 group">
+  <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-green-700 text-white shadow-md group-hover:bg-green-800 transition-colors">
+    <FaShieldAlt className="text-2xl" />
+  </div>
+
+  <div className="flex flex-col">
+    <h1 className="text-2xl font-extrabold tracking-wider text-white">
+      TRINITY
+    </h1>
+    <span className="text-[10px] font-semibold tracking-[3px] text-green-400 uppercase">
+      Pest Control
+    </span>
+  </div>
+</Link>
 
             <p className="text-gray-300 leading-7 text-sm">
               Trinity Pest Control provides professional pest
